@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Задание </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Генератор и анализатор графов</h1>
+        <p class="subtitle">№1.1 Генерация матриц смежности</p>
+        <p class="subtitle">№1.2 Поиск расстояний</p>
+        <p class="subtitle">№1.3 Матрица смежности для ориентированного взвешенного графа</p>
+        <p class="subtitle">№2.1 Расчёт радиуса и диаметра</p>
+        <p class="subtitle">№2.2 Подмножества переферийных вершин</p>
+    </header>
+
+    <main>
+        <!-- главная панель управления -->
+        <section class="panel control-panel">
+            <h2>Настроки графа</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="vertices">Количество вершин:</label>
+                    <input type="number" id="vertices" min="3" max="30" value="8">
+                </div>
+
+                <div class="control-group">
+                    <label for="probability">Вероятность связи (0.1-1.0):</label>
+                    <input type="number" id="probability" min="0.1" max="1.0" step="0.1" value="0.4">
+                </div>
+
+                <div class="control-group">
+                    <label>Тип графа:</label>
+                    <select id="graphType">
+                        <option value="undirected">Неориентированный</option>
+                        <option value="directed">Ориентированный</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Вес рёбер:</label>
+                    <select id="weightType">
+                        <option value="weighted">Взвешенный (1-5)</option>
+                        <option value="unweighted">Невзвешенный (1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="generateBtn" class="btn btn-primary">
+                    Сгенерировать граф
+                </button>
+                <button id="analyzeBtn" class="btn btn-secondary">
+                    Проанализировать
+                </button>
+                <button id="clearBtn" class="btn btn-danger">
+                    Удалить вообще все
+                </button>
+            </div>
+
+            <div class="start-vertex">
+                <label for="startVertex">Стартовая вершина для поиска (0-...):</label>
+                <input type="number" id="startVertex" min="0" value="0">
+            </div>
+        </section>
+
+        <!-- нагляжное представление графа через другую библиоткеу-->
+        <section class="panel graph-panel">
+            <h2>Графическое представление</h2>
+            <div class="graph-container">
+                <canvas id="graphCanvas" width="600" height="400"></canvas>
+            </div>
+            <div class="graph-info">
+                <p>Вершин: <span id="vertexCount">0</span></p>
+                <p>Рёбер: <span id="edgeCount">0</span></p>
+                <p>Тип: <span id="graphTypeText">неориентированный взвешенный</span></p>
+            </div>
+        </section>
+
+        <!-- сама матрица смежности -->
+        <section class="panel matrix-panel">
+            <h2>Матрица смежности</h2>
+            <div class="matrix-container" id="matrixContainer">
+                <p class="placeholder">Сгенерируйте граф для отображения матрицы</p>
+            </div>
+        </section>
+
+        <!-- итоги анализа -->
+        <section class="panel results-panel">
+            <h2>Результаты анализа</h2>
+            <div class="results-tabs">
+                <button class="tab-btn active" data-tab="distances">Расстояния</button>
+                <button class="tab-btn" data-tab="radius">Радиус/Диаметр</button>
+                <button class="tab-btn" data-tab="search">Поиск (BFS/DFS)</button>
+            </div>
+
+            <div class="tab-content active" id="distancesContent">
+                <div class="algorithm-results" id="algorithmResults">
+                    <p class="placeholder">Нажмите "Анализировать" для расчёта расстояний</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="radiusContent">
+                <div class="radius-results" id="radiusResults">
+                    <p class="placeholder">Нажмите "Анализировать" для расчёта радиуса и диаметра</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="searchContent">
+                <div class="search-results" id="searchResults">
+                    <p class="placeholder">Результаты поиска в ширину и глубину</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- список смежности -->
+        <section class="panel list-panel">
+            <h2>Список смежности</h2>
+            <div class="list-container" id="adjListContainer">
+                <p class="placeholder">Список смежности появится здесь</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Подключение модулей -->
+<script src="graph.js" type="module"></script>
+<script src="algorithms.js" type="module"></script>
+<script src="visualization.js" type="module"></script>
+<script src="main.js" type="module"></script>
+</body>
+</html>
